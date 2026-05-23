@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="text-center text-danger">⚠️ Delete Book</h2>
+
+<p class="text-center">
+    Are you sure you want to delete <b>{{ book.title }}</b>?
+</p>
+
+<form method="POST" class="text-center">
+    {% csrf_token %}
+    <button class="btn btn-danger">Yes Delete</button>
+    <a href="/" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}

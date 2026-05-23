@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- PAGE TITLE -->
+<h1 class="text-center mb-4" style="letter-spacing:2px;">
+    📖 MY BOOK SHELF
+</h1>
+
+<!-- BOOK GRID -->
+<div class="row g-4">
+
+    {% for b in books %}
+    <div class="col-md-4">
+
+        <div class="card text-white shadow"
+             style="background:rgba(255,255,255,0.08);
+                    border-radius:15px;
+                    overflow:hidden;
+                    backdrop-filter:blur(10px);
+                    border-left:4px solid gold;">
+
+            <!-- BOOK COVER -->
+            <img src="{{ b.cover.url }}"
+                 style="height:300px; width:100%; object-fit:cover;">
+
+            <!-- CONTENT -->
+            <div class="p-3">
+
+                <h4 style="color:#f5f5f5;">{{ b.title }}</h4>
+
+                <p style="margin:0;">
+                    <b>Author:</b> {{ b.author }}
+                </p>
+
+                <p style="font-size:14px; opacity:0.8;">
+                    {{ b.description|truncatewords:18 }}
+                </p>
+
+                <!-- ACTION BUTTONS -->
+                <div class="d-flex gap-2">
+
+                    <a href="/edit/{{ b.id }}/"
+                       class="btn btn-warning btn-sm">
+                        ✏️ Edit
+                    </a>
+
+                    <a href="/delete/{{ b.id }}/"
+                       class="btn btn-danger btn-sm">
+                        🗑️ Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
